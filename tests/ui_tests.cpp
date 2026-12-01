@@ -568,6 +568,17 @@ private slots:
         QCOMPARE(w->backend->rotation(), 0);
         QTRY_VERIFY(w->backend->vector() && w->backend->transparent());
         QTRY_VERIFY(view->property("ready").toBool());
+        // B puts white behind it, and back to the checkerboard.
+        auto *whiteBackdrop = find<QQuickItem>(w.get(), "whiteBackdrop");
+        QVERIFY(!whiteBackdrop->isVisible());
+        shot(w.get(), "picture-checker");
+        QTest::keyClick(w->window, Qt::Key_B);
+        QTRY_VERIFY(whiteBackdrop->isVisible());
+        QTRY_COMPARE(w->backend->backdrop(), QString("white"));
+        shot(w.get(), "picture-white");
+        QTest::keyClick(w->window, Qt::Key_B);
+        QTRY_VERIFY(!whiteBackdrop->isVisible());
+        QTRY_COMPARE(w->backend->backdrop(), QString("checker"));
         QTest::keyClick(w->window, Qt::Key_Left);
         QCOMPARE(w->backend->fileName(), QString("3-blink.gif"));
         QTRY_VERIFY(w->backend->animated());
