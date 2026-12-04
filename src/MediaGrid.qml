@@ -13,10 +13,10 @@ FocusScope {
     signal closed()
 
 
-    // Takes every key but the window's Ctrl ones, fullscreen and quit, so
-    // the player's keys don't act on the file behind.
+    // Takes every key but the window's Ctrl ones, fullscreen, quit and the
+    // backdrop key, so the player's keys don't act on the file behind.
     Keys.onShortcutOverride: event => {
-        event.accepted = !(event.modifiers & Qt.ControlModifier) && event.key !== Qt.Key_F && event.key !== Qt.Key_Q
+        event.accepted = !(event.modifiers & Qt.ControlModifier) && event.key !== Qt.Key_F && event.key !== Qt.Key_Q && event.key !== Qt.Key_B
     }
 
     Rectangle {

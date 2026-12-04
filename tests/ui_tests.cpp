@@ -616,6 +616,15 @@ private slots:
         QQuickItem *gridBackdrop = findItem(markTile, "gridBackdrop");
         QTRY_VERIFY(gridBackdrop && gridBackdrop->isVisible());
         QCOMPARE(gridBackdrop->property("color").value<QColor>(), QColor("white"));
+
+        // B switches it from the grid too, every tile at once.
+        QTest::keyClick(w->window, Qt::Key_B);
+        QTRY_COMPARE(w->backend->backdrop(), QString("checker"));
+        QTRY_VERIFY(!gridBackdrop->isVisible());
+        QTest::keyClick(w->window, Qt::Key_B);
+        QTRY_COMPARE(w->backend->backdrop(), QString("white"));
+        QTRY_VERIFY(gridBackdrop->isVisible());
+
         const double tiles = w->window->property("gridTileSize").toDouble();
         QTest::keyClick(w->window, Qt::Key_Equal, Qt::ControlModifier);
         QVERIFY(w->window->property("gridTileSize").toDouble() > tiles);
